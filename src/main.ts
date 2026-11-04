@@ -1,6 +1,8 @@
 import { Client, GatewayIntentBits, Events, Partials } from 'discord.js';
 import { catchReactions } from './Actions/catchReactions.ts';
 import { newYearMessage } from './Actions/newYearMessage.ts';
+import { banMinorRole } from './Actions/banMinorRole.ts';
+
 
 const client = new Client({ 
     intents: [
@@ -9,9 +11,10 @@ const client = new Client({
         GatewayIntentBits.MessageContent,
         GatewayIntentBits.GuildMessageReactions,
         GatewayIntentBits.GuildMessageTyping,
-        GatewayIntentBits.DirectMessages
+        GatewayIntentBits.DirectMessages,
+        GatewayIntentBits.GuildMembers,
     ],
-    partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.User]
+    partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.User, Partials.GuildMember]
 });
 
 client.once(Events.ClientReady, () => {
@@ -20,7 +23,7 @@ client.once(Events.ClientReady, () => {
 
 // Gestion des messages supprimés avec cache
 
-const messageCache = new Map();
+/* const messageCache = new Map();
 
 client.on(Events.MessageCreate, (message) => {
     // Ignorer les messages des bots pour éviter les boucles
@@ -92,9 +95,9 @@ client.on(Events.MessageCreate, (message) => {
             }
         }
     }
-});
+}); */
 
-client.on(Events.MessageDelete, async (message) => {
+/* client.on(Events.MessageDelete, async (message) => {
     const cached = messageCache.get(message.id);
     if (cached) {
         try {
@@ -113,10 +116,14 @@ client.on(Events.MessageDelete, async (message) => {
     } else {
         console.log("Message supprimé (pas en cache) - ID:", message.id);
     }
-});
+}); */
 
-catchReactions(client);
-newYearMessage(client);
+//catchReactions(client);
+//newYearMessage(client);
+
+// à côté de catchReactions(client); newYearMessage(client);
+
+banMinorRole(client);
 
 
 await client.login(process.env.BOT_TOKEN);

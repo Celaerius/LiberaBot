@@ -7,8 +7,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "tsx src/main.ts",
-    "dev": "tsx --watch src/main.ts"
+    "start": "tsx --env-file=.env src/main.ts",
+    "dev": "tsx --watch --env-file=.env src/main.ts"
   },
   "dependencies": {
     "discord.js": "^14.25.1",
