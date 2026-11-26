@@ -1,20 +1,23 @@
 import { Client, GatewayIntentBits, Events, Partials } from 'discord.js';
-import { catchReactions } from './Actions/catchReactions.ts';
-import { newYearMessage } from './Actions/newYearMessage.ts';
+// import { catchReactions } from './Actions/catchReactions.ts';
+// import { newYearMessage } from './Actions/newYearMessage.ts';
 import { banMinorRole } from './Actions/banMinorRole.ts';
 
 
-const client = new Client({ 
+const client = new Client({
     intents: [
-        GatewayIntentBits.Guilds, 
-        GatewayIntentBits.GuildMessages, 
-        GatewayIntentBits.MessageContent,
-        GatewayIntentBits.GuildMessageReactions,
-        GatewayIntentBits.GuildMessageTyping,
-        GatewayIntentBits.DirectMessages,
-        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMembers, // nécessaire pour le ban du rôle -18 (intent privilégié)
+        // GatewayIntentBits.GuildMessages,
+        // GatewayIntentBits.MessageContent,
+        // GatewayIntentBits.GuildMessageReactions,
+        // GatewayIntentBits.GuildMessageTyping,
+        // GatewayIntentBits.DirectMessages,
     ],
-    partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.User, Partials.GuildMember]
+    partials: [
+        Partials.GuildMember,
+        // Partials.Message, Partials.Channel, Partials.Reaction, Partials.User,
+    ],
 });
 
 client.once(Events.ClientReady, () => {
@@ -118,10 +121,8 @@ client.on(Events.MessageCreate, (message) => {
     }
 }); */
 
-//catchReactions(client);
-//newYearMessage(client);
-
-// à côté de catchReactions(client); newYearMessage(client);
+// catchReactions(client);
+// newYearMessage(client);
 
 banMinorRole(client);
 
